@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cognitive-saturation: 1;
+  --cognitive-font-scale: 1;
+  --cognitive-animation-speed: 1;
+  --cognitive-spacing: 1;
+  --cognitive-complexity: 1;
+  --cognitive-contrast: 1;
+  --cognitive-pace-multiplier: 1;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: calc(300ms * var(--cognitive-animation-speed) / var(--cognitive-pace-multiplier, 1));
+}
+
+/* Soft Failure Anticipation Styles */
+.soft-failure-hit-area {
+  position: relative;
+}
+
+.soft-failure-hit-area::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  background: rgba(59, 130, 246, 0.1);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.soft-failure-hit-area:hover::before {
+  opacity: 1;
+}
+
+.soft-failure-delay {
+  transition-delay: 0.05s;
+}
+
+.soft-failure-stabilize {
+  position: relative;
+}
+
+.soft-failure-stabilize::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(251, 191, 36, 0.15);
+  pointer-events: none;
+  animation: pulse-stabilize 1s ease-in-out infinite;
+}
+
+@keyframes pulse-stabilize {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
